@@ -1,5 +1,7 @@
 # Kana Start
 
+**Live site:** https://haiyang8625coder.github.io/kana-start/
+
 A Japanese website for complete beginners. One codebase works on desktop web and on phones (H5): it has a top nav on wide screens and a bottom tab bar on phones, respects safe areas, and can be added to the home screen.
 
 ## What's inside
