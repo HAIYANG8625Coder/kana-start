@@ -454,14 +454,15 @@
 
   // ---------- routing & chrome ----------
   const TABS = [
-    { r: 'home', ic: '始', label: 'Home' },
     { r: 'guide', ic: '道', label: 'Guide' },
+    { r: 'home', ic: '始', label: 'Home' },
     { r: 'kana', ic: 'あ', label: 'Kana' },
     { r: 'quiz', ic: '問', label: 'Quiz' },
     { r: 'words', ic: '語', label: 'Words' },
     { r: 'phrases', ic: '話', label: 'Phrases' },
   ];
-  const route = () => location.hash.replace(/^#\/?/, '').split('/')[0] || 'home';
+  const DEFAULT_ROUTE = 'guide'; // first-time visitors start with the brief, then move on to Home
+  const route = () => { const r = location.hash.replace(/^#\/?/, '').split('/')[0]; return VIEWS[r] ? r : DEFAULT_ROUTE; };
   function go(r) { if (route() === r) { render(); window.scrollTo(0, 0); } else location.hash = '#' + r; }
 
   function renderChrome() {
@@ -476,7 +477,7 @@
   }
   function render() {
     renderChrome();
-    const view = VIEWS[route()] || VIEWS.home;
+    const view = VIEWS[route()];
     app.innerHTML = view();
   }
 
