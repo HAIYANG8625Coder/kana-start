@@ -37,6 +37,8 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
+When you change `styles.css`, `data.js` or `app.js`, bump the `?v=` number on their links in `index.html`. Browsers cache files from GitHub Pages for up to 10 minutes, and the new number makes them fetch the new files.
+
 ## Host it
 
 It's a static site, so any static host works. On GitHub Pages: Settings → Pages → Deploy from a branch → `main`, folder `/ (root)`. Netlify, Vercel and Cloudflare Pages work the same way, with no build command.
