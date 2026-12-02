@@ -188,5 +188,54 @@ window.KANA_DATA = (() => {
     { jp: 'えいごを はなせますか', romaji: 'eigo o hanasemasu ka', en: 'Can you speak English?', cat: 'Getting around' },
   ];
 
-  return { toKata, kana, hints, words, phrases };
+  // Guide page: what Japanese is made of, and the order to learn it in.
+  const guide = {
+    facts: [
+      { k: '3 scripts', v: 'Hiragana, katakana and kanji are mixed in the same sentence.' },
+      { k: '5 vowels', v: 'a i u e o, always said the same way. Kana spelling matches the sound.' },
+      { k: 'Verb last', v: 'Word order is "I coffee drink": the verb ends the sentence.' },
+      { k: 'Word markers', v: 'Small particles like は (wa) and を (o) tell you each word\'s job.' },
+      { k: 'No plurals, no "a" or "the"', v: 'ねこ means "cat" or "cats". Context does the work.' },
+      { k: 'Polite by default', v: 'Learners start with the polite です / ます forms, which are safe everywhere.' },
+    ],
+    sentence: {
+      say: 'わたしは コーヒーを のみます', en: 'I drink coffee.',
+      parts: [
+        { t: '私', s: 'kanji', r: 'watashi', m: 'I' },
+        { t: 'は', s: 'hira', r: 'wa', m: 'topic marker' },
+        { t: 'コーヒー', s: 'kata', r: 'koohii', m: 'coffee' },
+        { t: 'を', s: 'hira', r: 'o', m: 'object marker' },
+        { t: '飲', s: 'kanji', r: 'no', m: 'drink' },
+        { t: 'みます', s: 'hira', r: 'mimasu', m: 'polite ending' },
+      ],
+    },
+    layers: [
+      { n: 'Sentences', d: 'Topic は … object を … verb. Particles mark each word\'s job, and the verb comes last.', ex: '私はコーヒーを飲みます' },
+      { n: 'Words', d: 'Written with the three scripts, often kanji and hiragana together in one word.', ex: '飲みます = 飲 + みます' },
+      { n: 'Scripts', scripts: [
+        { s: 'hira', name: 'Hiragana', jp: 'ひらがな', count: '46 letters', use: 'Grammar endings, particles, native words' },
+        { s: 'kata', name: 'Katakana', jp: 'カタカナ', count: '46 letters', use: 'Foreign words, names, emphasis' },
+        { s: 'kanji', name: 'Kanji', jp: '漢字', count: '2,136 in daily use', use: 'Meaning: nouns, verb and adjective stems' },
+      ] },
+      { n: 'Sounds', d: 'About 100 syllables built from 5 vowels and a few consonants. One kana is one sound.', ex: 'か = k + a' },
+    ],
+    path: [
+      { t: 'Hiragana', time: '1–2 weeks', d: 'The 46 basic letters, then voiced sounds and combos. Everything else is built on this.', go: 'kana', script: 'hira' },
+      { t: 'Katakana', time: 'about 1 week', d: 'The same sounds in sharper shapes. Unlocks menus and loanwords like コーヒー.', go: 'kana', script: 'kata' },
+      { t: 'First words and phrases', time: '2–3 weeks', d: 'Numbers, food, places, greetings. Read them in kana and say them out loud.', go: 'words' },
+      { t: 'Core grammar', time: '1–3 months', d: 'です and ます, the particles は を に で, past and negative verbs. A beginner textbook or class helps here.' },
+      { t: 'Kanji, a few a day', time: 'ongoing', d: 'Start with the 100 most common, like 一 人 日 食. Learn each one inside a word you already know.' },
+      { t: 'JLPT N5', time: 'often 6–12 months', d: 'The first official level: about 800 words and 100 kanji. A good first goal.' },
+    ],
+    loop: ['Learn 5 new sounds', 'Hear them, say them', 'Quick quiz', 'Missed ones come back tomorrow'],
+    tips: [
+      { k: 'Kana first', v: 'Learn hiragana before anything else, and stop leaning on romaji after the first weeks.' },
+      { k: 'A little, every day', v: 'Ten minutes daily beats one hour on Sunday.' },
+      { k: 'Out loud', v: 'Say every sound and word as you see it. Your mouth remembers too.' },
+      { k: 'Review at the right time', v: 'Go back to items just before you forget them. The quiz here does that for you.' },
+      { k: 'Words in phrases', v: 'Learn おちゃ inside おちゃを ください, not on its own.' },
+    ],
+  };
+
+  return { toKata, kana, hints, words, phrases, guide };
 })();

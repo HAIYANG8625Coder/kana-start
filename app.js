@@ -212,6 +212,7 @@
           <div class="stat"><b>${total}</b><span>items learned</span></div>
         </div>
       </section>
+      <a class="guide-link" href="#guide"><span class="jp guide-link-ic">道</span><span><b>New to Japanese?</b><small>How the language is built and the fastest order to learn it · 3 min</small></span><span aria-hidden="true">→</span></a>
       <section class="card next">${next}</section>
       <h2 class="section-title">Your path</h2>
       <ol class="path">
@@ -374,6 +375,59 @@
             <button class="slow" data-action="slow" data-say="${esc(p.say || p.jp)}" aria-label="Play slowly">🐢</button>
           </div>`).join('')}</div></section>`).join('')}`;
     },
+
+    guide() {
+      const G = D.guide;
+      const SC = { hira: 'Hiragana', kata: 'Katakana', kanji: 'Kanji' };
+      const layer = (l, i) => `
+        <div class="layer">
+          <div class="layer-name"><span class="layer-level">${G.layers.length - i}</span>${esc(l.n)}</div>
+          ${l.scripts ? `<div class="scripts">${l.scripts.map((s) => `
+              <div class="script s-${s.s}"><b class="jp">${esc(s.jp)}</b><span class="script-name">${esc(s.name)} · ${esc(s.count)}</span><small>${esc(s.use)}</small></div>`).join('')}</div>`
+            : `<div class="layer-body"><p>${esc(l.d)}</p><span class="jp layer-ex">${esc(l.ex)}</span></div>`}
+        </div>${i < G.layers.length - 1 ? '<div class="layer-link" aria-hidden="true">built from ↓</div>' : ''}`;
+      return `
+      <div class="page-head"><div><p class="eyebrow">Guide · 3-minute read</p><h1>Japanese, explained <span class="jp muted">にほんご</span></h1>
+        <p class="muted guide-lead">About 125 million people speak Japanese. It looks hard because of the writing, but its sounds are simple and very regular. Here is what it is made of, and the fastest order to learn it in.</p></div></div>
+
+      <section class="facts">${G.facts.map((f) => `<div class="fact"><b>${esc(f.k)}</b><span>${esc(f.v)}</span></div>`).join('')}</section>
+
+      <h2 class="section-title">How Japanese is built</h2>
+      <p class="muted chart-intro">Each layer is made from the one below it. You climb from the bottom.</p>
+      <figure class="arch" aria-label="Architecture of written Japanese, from sounds to sentences">${G.layers.map(layer).join('')}</figure>
+
+      <h2 class="section-title">One sentence, three scripts</h2>
+      <figure class="sentence-fig">
+        <div class="sentence">${G.sentence.parts.map((p) => `
+          <div class="part s-${p.s}"><span class="jp part-t">${esc(p.t)}</span><span class="part-r">${esc(p.r)}</span><small>${esc(p.m)}</small></div>`).join('')}</div>
+        <figcaption><b>“${esc(G.sentence.en)}”</b> <button class="btn btn-ghost" data-action="say" data-say="${esc(G.sentence.say)}">🔊 Hear it</button></figcaption>
+        <div class="key">${Object.entries(SC).map(([k, v]) => `<span><i class="s-${k}"></i>${v}</span>`).join('')}</div>
+      </figure>
+
+      <h2 class="section-title">Your learning path</h2>
+      <p class="muted chart-intro">Do these in order. The first three are in this app; times assume 15–30 minutes a day.</p>
+      <ol class="seq">${G.path.map((s, i) => `
+        <li class="seq-step ${s.go ? 'in-app' : ''}">
+          <span class="seq-dot">${i + 1}</span>
+          <div class="seq-body">
+            <div class="seq-head"><b>${esc(s.t)}</b><span class="seq-time">${esc(s.time)}</span>${s.go ? '<span class="seq-badge">In this app</span>' : ''}</div>
+            <p>${esc(s.d)}</p>
+            ${s.go ? `<button class="link seq-go" data-action="goto" data-r="${s.go}"${s.script ? ` data-script="${s.script}"` : ''}>Open ${esc(s.t.toLowerCase())} →</button>` : ''}
+          </div>
+        </li>`).join('')}</ol>
+
+      <h2 class="section-title">Your daily loop</h2>
+      <ol class="loop">${G.loop.map((s, i) => `<li><span class="loop-n">${i + 1}</span>${esc(s)}</li>`).join('')}</ol>
+
+      <h2 class="section-title">Learn faster</h2>
+      <section class="tips guide-tips">${G.tips.map((t) => `<div class="tip"><b>${esc(t.k)}</b><span>${esc(t.v)}</span></div>`).join('')}</section>
+
+      <div class="card next guide-cta">
+        <p class="eyebrow">Ready?</p><h2 class="next-title">Start with <span class="jp">あ い う え お</span></h2>
+        <p class="muted">Five sounds, a memory hint for each, then a 10-question check.</p>
+        <button class="btn btn-primary" data-action="row" data-script="hira" data-group="basic" data-row="0">Learn my first 5 sounds →</button>
+      </div>`;
+    },
   };
 
   // ---------- kana detail sheet ----------
@@ -401,6 +455,7 @@
   // ---------- routing & chrome ----------
   const TABS = [
     { r: 'home', ic: '始', label: 'Home' },
+    { r: 'guide', ic: '道', label: 'Guide' },
     { r: 'kana', ic: 'あ', label: 'Kana' },
     { r: 'quiz', ic: '問', label: 'Quiz' },
     { r: 'words', ic: '語', label: 'Words' },
@@ -446,6 +501,7 @@
         quiz = null;
         if (el.getAttribute('href') === location.hash) { e.preventDefault(); render(); }
         break;
+      case 'goto': if (d.script) { settings.script = d.script; saveSettings(); } go(d.r); break;
       case 'dir': settings.dir = d.v; saveSettings(); render(); break;
       case 'script': settings.script = d.v; saveSettings(); render(); break;
       case 'romaji': settings.romaji = !settings.romaji; saveSettings(); render(); break;

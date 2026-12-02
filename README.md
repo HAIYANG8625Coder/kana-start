@@ -6,6 +6,7 @@ A Japanese website for complete beginners. One codebase works on desktop web and
 
 ## What's inside
 
+- **Guide**: a 3-minute brief on Japanese, with an architecture chart (sounds → scripts → words → sentences, plus one colour-coded sentence) and a sequence chart of the learning path from hiragana to JLPT N5.
 - **Home**: a "next step" card that teaches hiragana five sounds at a time, then katakana, then voiced sounds and combos, then words. Shows a streak and a progress path.
 - **Kana**: hiragana and katakana charts (basic, voiced 濁音, combos 拗音). Tap a character to hear it and see a memory hint. ▶ practices a row.
 - **Quiz**: 10-question multiple choice, either direction (あ → a or a → あ). Items you miss come back more often (Leitner boxes 0–5; 3+ counts as learned).
